@@ -1,4 +1,4 @@
-# Top Earners
+# Weather Observation Station 2
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -34,17 +34,14 @@ where $lat$ is the sum of all values in *LAT\_N* and $lon$ is the sum of all val
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T18:44:13.114Z  
+**Submitted:** 2026-11-29T18:46:19.424Z  
 
 ```sql
 /*
 Enter your query here.
 */
-SELECT (months*salary) AS earnings,COUNT(*)
-FROM Employee
-GROUP BY earnings
-ORDER BY (months*salary) DESC
-LIMIT 1
+SELECT ROUND(SUM(LAT_N),2),ROUND(SUM(LONG_W),2)
+FROM STATION
 
 ```
 
