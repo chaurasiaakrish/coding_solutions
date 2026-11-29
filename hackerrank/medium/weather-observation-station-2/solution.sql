@@ -1,8 +1,5 @@
 /*
 Enter your query here.
 */
-SELECT (months*salary) AS earnings,COUNT(*)
-FROM Employee
-GROUP BY earnings
-ORDER BY (months*salary) DESC
-LIMIT 1
+SELECT ROUND(SUM(LAT_N),2),ROUND(SUM(LONG_W),2)
+FROM STATION
