@@ -1,4 +1,4 @@
-# Type of Triangle
+# The PADS
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -32,20 +32,23 @@ The **OCCUPATIONS** table is described as follows:
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-03T22:13:34.683Z  
+**Submitted:** 2026-11-29T09:06:06.674Z  
 
 ```sql
+
+
 /*
 Enter your query here.
+Please append a semicolon ";" at the end of the query and enter your query in a single line to avoid error.
 */
-SELECT 
-CASE 
-WHEN A+B<=C OR A+C<=B OR B+C<=A THEN "Not A Triangle"
-WHEN A=B AND B=C THEN "Equilateral"
-WHEN A=B OR B=C OR A=C THEN "Isosceles"
-ELSE "Scalene"
-END
-FROM TRIANGLES;
+SELECT CONCAT(Name,'(',LEFT(Occupation,1),')')
+FROM OCCUPATIONS
+ORDER BY Name
+
+SELECT CONCAT("There are a total of"," ", COUNT(Occupation)," ",LOWER(Occupation),'s.')
+FROM OCCUPATIONS
+GROUP BY Occupation
+ORDER BY COUNT(Occupation) ASC, Occupation ASC
 
 ```
 
