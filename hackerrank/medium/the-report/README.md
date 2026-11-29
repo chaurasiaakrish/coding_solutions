@@ -1,4 +1,4 @@
-# Weather Observation Station 20
+# Average Population of Each Continent
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -64,18 +64,14 @@ So, the following students got <em>8</em>, <em>9</em> or <em>10</em> grades:
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T20:42:42.335Z  
+**Submitted:** 2026-11-29T20:50:08.924Z  
 
 ```sql
-/*
-Enter your query here.
-*/
-WITH ordered_Lat AS(
-    SELECT LAT_N,ROW_NUMBER() OVER (ORDER BY LAT_N ASC) AS rn,COUNT(*) OVER ()AS Total_rows
-    FROM STATION)
-SELECT ROUND(AVG(LAT_N),4)    
-FROM ordered_Lat
-WHERE rn in (FLOOR((Total_rows+1)/2),CEIL((Total_rows+1)/2))
+SELECT COUNTRY.Continent,FLOOR(AVG(CITY.Population))
+FROM COUNTRY 
+JOIN CITY 
+ON CITY.CountryCode=COUNTRY.Code
+GROUP BY COUNTRY.Continent
 
 ```
 
