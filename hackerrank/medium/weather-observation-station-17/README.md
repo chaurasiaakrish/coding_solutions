@@ -1,4 +1,4 @@
-# Weather Observation Station 17
+# Weather Observation Station 16
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -25,13 +25,13 @@ where *LAT\_N* is the northern latitude and *LONG\_W* is the western longitude.
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T18:57:05.289Z  
+**Submitted:** 2026-11-29T18:56:07.384Z  
 
 ```sql
 /*
 Enter your query here.
 */
-SELECT ROUND(LONG_W,4)
+SELECT ROUND(LAT_N,4)
 FROM STATION 
 WHERE LAT_N>38.7780
 ORDER BY LAT_N ASC
