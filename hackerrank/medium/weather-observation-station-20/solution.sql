@@ -1,11 +1,9 @@
 /*
 Enter your query here.
 */
-SELECT ROUND(
-    SQRT(
-        POWER(MIN(LAT_N) - MAX(LAT_N), 2) + 
-        POWER(MIN(LONG_W) - MAX(LONG_W), 2)
-    ), 
-4)
-FROM STATION;
-
+WITH ordered_Lat AS(
+    SELECT LAT_N,ROW_NUMBER() OVER (ORDER BY LAT_N ASC) AS rn,COUNT(*) OVER ()AS Total_rows
+    FROM STATION)
+SELECT ROUND(AVG(LAT_N),4)    
+FROM ordered_Lat
+WHERE rn in (FLOOR((Total_rows+1)/2),CEIL((Total_rows+1)/2))
