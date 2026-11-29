@@ -1,4 +1,4 @@
-# Weather Observation Station 19
+# Weather Observation Station 20
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -26,20 +26,18 @@ where *LAT\_N* is the northern latitude and *LONG\_W* is the western longitude.
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T19:08:18.532Z  
+**Submitted:** 2026-11-29T20:42:30.969Z  
 
 ```sql
 /*
 Enter your query here.
 */
-SELECT ROUND(
-    SQRT(
-        POWER(MIN(LAT_N) - MAX(LAT_N), 2) + 
-        POWER(MIN(LONG_W) - MAX(LONG_W), 2)
-    ), 
-4)
-FROM STATION;
-
+WITH ordered_Lat AS(
+    SELECT LAT_N,ROW_NUMBER() OVER (ORDER BY LAT_N ASC) AS rn,COUNT(*) OVER ()AS Total_rows
+    FROM STATION)
+SELECT ROUND(AVG(LAT_N),4)    
+FROM ordered_Lat
+WHERE rn in (FLOOR((Total_rows+1)/2),CEIL((Total_rows+1)/2))
 
 ```
 
