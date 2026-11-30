@@ -75,7 +75,7 @@ Chef takes 6 rides, so one is free. He pays for $5$ rides: $5 \cdot 10 = 50$, an
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-30T15:04:58.458Z  
+**Submitted:** 2026-11-30T15:09:07.894Z  
 
 ```py
 # cook your dish here
@@ -86,8 +86,8 @@ if X<5:
     else:
         print("NO")
 else:
-    free=X-5
-    if 5*P<=M:
+    free=X-1
+    if free*P<=M:
         print("YES")
     else:
         print("NO")
