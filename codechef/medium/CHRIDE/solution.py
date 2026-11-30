@@ -6,8 +6,8 @@ if X<5:
     else:
         print("NO")
 else:
-    free=X-5
-    if 5*P<=M:
+    free=X-1
+    if free*P<=M:
         print("YES")
     else:
         print("NO")
