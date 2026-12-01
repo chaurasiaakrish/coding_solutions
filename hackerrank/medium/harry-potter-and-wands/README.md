@@ -1,4 +1,4 @@
-# Top Competitors
+# Ollivander's Inventory
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -29,37 +29,27 @@ The following tables contain data on the wands in Ollivander's inventory:
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-01T20:36:41.113Z  
+**Submitted:** 2026-12-01T21:06:09.543Z  
 
 ```sql
 /*
 Enter your query here.
 */
--- SELECT Submissions.hacker_id,Hackers.name 
--- FROM Submissions
--- JOIN Hackers
--- ON Submissions.hacker_id=Hackers.hacker_id
--- JOIN Difficulty
--- ON Submissions.score=Difficulty.score
--- JOIN Challenges
--- ON Submissions.hacker_id=Challenges.hacker_id
--- GROUP BY Submissions.hacker_id,Hackers.name
--- HAVING COUNT(Submissions.challenge_id) > 1
--- ORDER BY COUNT(Submissions.score) DESC , Submissions.hacker_id ASC;
-
-
-SELECT Submissions.hacker_id, Hackers.name
-FROM Submissions
-JOIN Hackers
-    ON Submissions.hacker_id = Hackers.hacker_id
-JOIN Challenges
-    ON Submissions.challenge_id = Challenges.challenge_id
-JOIN Difficulty
-    ON Challenges.difficulty_level = Difficulty.difficulty_level
-WHERE Submissions.score = Difficulty.score
-GROUP BY Submissions.hacker_id, Hackers.name
-HAVING COUNT(Submissions.challenge_id) > 1
-ORDER BY COUNT(Submissions.challenge_id) DESC, Submissions.hacker_id ASC;
+SELECT Wands.id, Wands_Property.age, Wands.coins_needed, Wands.power
+FROM Wands
+JOIN Wands_Property 
+    ON Wands.code = Wands_Property.code
+WHERE Wands_Property.is_evil = 0
+  AND Wands.coins_needed = (
+      SELECT MIN(w2.coins_needed)
+      FROM Wands w2
+      JOIN Wands_Property wp2 
+          ON w2.code = wp2.code
+      WHERE wp2.is_evil = 0
+        AND wp2.age = Wands_Property.age
+        AND w2.power = Wands.power
+  )
+ORDER BY Wands.power DESC, Wands_Property.age DESC;
 
 ```
 
