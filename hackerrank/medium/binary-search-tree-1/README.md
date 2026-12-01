@@ -1,4 +1,4 @@
-# Occupations
+# Binary Tree Nodes
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
 
@@ -52,25 +52,19 @@ The <em>Binary Tree</em> below illustrates the sample:
 **Language:** SQL  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-29T10:17:13.920Z  
+**Submitted:** 2026-12-01T13:12:58.757Z  
 
 ```sql
-
 /*
 Enter your query here.
-Please append a semicolon ";" at the end of the query and enter your query in a single line to avoid error.
 */
-WITH temp AS(
-    SELECT Name,Occupation,ROW_NUMBER() OVER(PARTITION BY OCCUPATION ORDER BY Name) AS row_num
-FROM OCCUPATIONS
-    )
-SELECT MAX(CASE WHEN Occupation='Doctor' THEN NAME END) AS Doctor,
-MAX(CASE WHEN Occupation='Professor' THEN NAME END) AS Professor,
-MAX(CASE WHEN Occupation='Singer' THEN NAME END) AS Singer,
-MAX(CASE WHEN Occupation='Actor' THEN NAME END) AS Actor
-FROM temp
-GROUP BY row_num
-ORDER BY row_num
+SELECT N, CASE 
+WHEN P IS NULL THEN 'Root'
+WHEN N NOT IN (SELECT P FROM BST WHERE P IS NOT NULL) THEN 'Leaf'
+ELSE 'Inner'
+END
+FROM BST
+ORDER BY N
 
 ```
 
