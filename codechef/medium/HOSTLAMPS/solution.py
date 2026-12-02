@@ -2,19 +2,13 @@
 T=int(input())
 for _ in range(T):
     N=int(input())
-    l=[0]*N
+    l=[0]*(N+1)
     i=1
-    while i<N+1:
-        for j in range(len(l)):
-            if j%i==0:
-                if l[i]==0:
-                    l.replace(l[i],1)
-                else:
-                    l.replace(l[i],0)
-        if i!=len(l):
-            if l[i]==1:
-                l.replace(l[i+1],1)
-        i+=1
+    for k in range(1,N+1)
+        for j in range(k,N+1,k):
+            l[j]=1-l[j]
+        if l[k]==1 and k+1<=N:
+             l[k+1]=1-l[k+1]
     count=0    
     for k in l:
         if l[k]==1:
