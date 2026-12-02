@@ -81,12 +81,12 @@ Every subject has at least $35$ marks, but the total is $105$, which is less tha
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:21:32.755Z  
+**Submitted:** 2026-12-02T15:23:39.749Z  
 
 ```py
 # cook your dish here
 A,B,C=map(int,input().split())
-if A>=35 and B>=35 and C>=53 and A+B+C>=120:
+if (A>=35 and B>=35 and C>=35 and A+B+C>=120):
     print("PASS")
 else:
     print("FAIL")
