@@ -63,7 +63,7 @@ In the end, $3$ lamps are on.
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:59:05.568Z  
+**Submitted:** 2026-12-02T15:59:14.690Z  
 
 ```py
 # cook your dish here
@@ -77,11 +77,7 @@ for _ in range(T):
             l[j]=1-l[j]
         if l[k]==1 and k+1<=N:
              l[k+1]=1-l[k+1]
-    count=0    
-    for k in l:
-        if l[k]==1:
-            count+=1
-    print(count)        
+    print(sum(l))        
 ```
 
 ---
