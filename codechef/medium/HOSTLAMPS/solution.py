@@ -9,8 +9,4 @@ for _ in range(T):
             l[j]=1-l[j]
         if l[k]==1 and k+1<=N:
              l[k+1]=1-l[k+1]
-    count=0    
-    for k in l:
-        if l[k]==1:
-            count+=1
-    print(count)        
+    print(sum(l))        
